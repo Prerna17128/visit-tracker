@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>English Quiz</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #1e3c72, #2a5298);
+      color: #fff;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .quiz-container {
+      background-color: #ffffff10;
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 600px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #fff;
+    }
+
+    #question {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    #options button {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 16px;
+      background-color: #fff;
+      color: #333;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    #options button:hover {
+      background-color: #4caf50;
+      color: white;
+    }
+
+    button:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+
+    #result {
+      font-size: 22px;
+      color: yellow;
+    }
+
+    #nextBtn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #2196f3;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    #nextBtn:hover {
+      background-color: #1976d2;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="quiz-container">
+    <h1>English Quiz</h1>
+    <div id="quiz-box">
+      <h2 id="question">Loading question...</h2>
+      <div id="options"></div>
+      <button id="nextBtn" onclick="nextQuestion()" disabled>Next</button>
+    </div>
+    <div id="result" style="display: none;"></div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        question: "1. What is the synonym of 'Beautiful'?",
+        options: ["Ugly", "Pretty", "Dirty", "Sad"],
+        correct: "Pretty"
+      },
+      {
+        question: "2. Choose the correct spelling:",
+        options: ["Enviroment", "Environment", "Envirnment", "Envaironment"],
+        correct: "Environment"
+      },
+      {
+        question: "3. What is the antonym of 'Happy'?",
+        options: ["Glad", "Joyful", "Sad", "Excited"],
+        correct: "Sad"
+      },
+      {
+        question: "4. Which one is a verb?",
+        options: ["Run", "Quick", "Tall", "Blue"],
+        correct: "Run"
+
+      },
+  {
+    question: "What is the synonym of 'Happy'?",
+    options: ["Sad", "Joyful", "Angry", "Lonely"],
+    correct: "Joyful"
+  },
+  {
+    question: "What is the antonym of 'Ancient'?",
+    options: ["Old", "Modern", "Traditional", "Historic"],
+    correct: "Modern"
+  },
+  {
+    question: "Which word is a noun?",
+    options: ["Run", "Beautiful", "Apple", "Quickly"],
+    correct: "Apple"
+  },
+  {
+    question: "Which sentence is correct?",
+    options: [
+      "He go to school.",
+      "He goes to school.",
+      "He going to school.",
+      "He gone to school."
+  ],
+    correct: "He goes to school."
+  },
+  {
+    question: "What is the past tense of 'eat'?",
+    options: ["Eated", "Ate", "Eating", "Eats"],
+    correct: "Ate"
+  },
+  {
+    question: "Which one is a conjunction?",
+    options: ["Run", "Quick", "And", "Green"],
+    correct: "And"
+  },
+  {
+    question: "Choose the correct spelling:",
+    options: ["Receive", "Recieve", "Receeve", "Reseive"],
+    correct: "Receive"
+  },
+  {
+    question: "Which word is a verb?",
+    options: ["Quick", "Jump", "Beautiful", "Happy"],
+    correct: "Jump"
+  },
+  {
+    question: "Which is an interrogative sentence?",
+    options: [
+      "She is singing.",
+      "Why are you late?",
+      "They are playing.",
+      "It is raining."
+    ],
+    correct: "Why are you late?"
+  },
+  {
+    question: "What is the opposite of 'Brave'?",
+    options: ["Coward", "Strong", "Smart", "Wise"],
+    correct: "Coward"
+  },
+  // 40 more below — continuing with same format:
+  {
+    question: "What is a synonym for 'Big'?",
+    options: ["Tiny", "Huge", "Little", "Small"],
+    correct: "Huge"
+  },
+  {
+    question: "Which is a proper noun?",
+    options: ["River", "City", "India", "Country"],
+    correct: "India"
+  },
+  {
+    question: "What part of speech is 'Quickly'?",
+    options: ["Adjective", "Noun", "Adverb", "Verb"],
+    correct: "Adverb"
+  },
+  {
+    question: "Choose the correct plural form of 'Child':",
+    options: ["Childs", "Children", "Childes", "Childer"],
+    correct: "Children"
+  },
+  {
+    question: "Which word has a silent letter?",
+    options: ["Walk", "Write", "Rain", "Red"],
+    correct: "Write"
+  },
+  {
+    question: "What is the superlative of 'Good'?",
+    options: ["Better", "Best", "Goodest", "Most good"],
+    correct: "Best"
+  },
+  {
+    question: "What is the correct article for 'hour'?",
+    options: ["A", "An", "The", "No article"],
+    correct: "An"
+  },
+  {
+    question: "What is the past tense of 'Go'?",
+    options: ["Goed", "Went", "Gone", "Goes"],
+    correct: "Went"
+  },
+  {
+    question: "Which is an exclamatory sentence?",
+    options: [
+      "What a beautiful day!",
+      "It is raining.",
+      "Are you coming?",
+      "He went to school."
+    ],
+    correct: "What a beautiful day!"
+  },
+  {
+    question: "Which word is misspelled?",
+    options: ["Accomodation", "Accommodation", "Environment", "Tomorrow"],
+    correct: "Accomodation"
+  },
+  {
+    question: "Which one is a question tag?",
+    options: ["Right?", "Oh!", "Wow!", "Okay."],
+    correct: "Right?"
+  },
+  {
+    question: "Which one is an adjective?",
+    options: ["Soft", "Quickly", "Run", "Kindly"],
+    correct: "Soft"
+  },
+  {
+    question: "Which sentence is in passive voice?",
+    options: [
+      "She wrote a letter.",
+      "A letter was written by her.",
+      "She is writing a letter.",
+      "She has written a letter."
+    ],
+    correct: "A letter was written by her."
+  },
+  {
+    question: "Which tense is used in: 'She has finished her work'?",
+    options: ["Past Simple", "Present Perfect", "Present Simple", "Future"],
+    correct: "Present Perfect"
+  },
+  {
+    question: "Which one is an imperative sentence?",
+    options: ["Close the door.", "She closed the door.", "Was it closed?", "It is closed."],
+    correct: "Close the door."
+  },
+  {
+    question: "Which word is a homonym?",
+    options: ["Lead", "Fast", "Clean", "Happy"],
+    correct: "Lead"
+  },
+  {
+    question: "What is the collective noun for 'Cows'?",
+    options: ["Flock", "Pack", "Herd", "Group"],
+    correct: "Herd"
+  },
+  {
+    question: "What is the comparative of 'Beautiful'?",
+    options: ["More beautiful", "Beautifuller", "Most beautiful", "Beautifuler"],
+    correct: "More beautiful"
+  },
+  {
+    question: "Which one is a modal verb?",
+    options: ["Might", "Going", "Went", "Have"],
+    correct: "Might"
+  },
+  {
+    question: "Which sentence uses future tense?",
+    options: [
+      "I will go to school tomorrow.",
+      "I went to school yesterday.",
+      "I am going to school.",
+      "I go to school."
+    ],
+    correct: "I will go to school tomorrow."
+  },
+  {
+    question: "Which one is a pronoun?",
+    options: ["He", "Book", "Tree", "Run"],
+    correct: "He"
+  },
+  {
+    question: "What is the meaning of 'Bilingual'?",
+    options: ["Speaking one language", "Speaking two languages", "Writing well", "Talking fast"],
+    correct: "Speaking two languages"
+  },
+  {
+    question: "Which is a synonym of 'Fast'?",
+    options: ["Slow", "Rapid", "Still", "Dull"],
+    correct: "Rapid"
+  },
+  {
+    question: "Which is a determiner?",
+    options: ["Some", "Jump", "Quick", "Kind"],
+    correct: "Some"
+  },
+  {
+    question: "What is a 'Simile'?",
+    options: ["Comparison using like or as", "Opposite meaning", "Same sound", "A statement"],
+    correct: "Comparison using like or as"
+  },
+  {
+    question: "Which one is a preposition?",
+    options: ["Under", "Fast", "Color", "Sweet"],
+    correct: "Under"
+  },
+  {
+    question: "Which one is a compound word?",
+    options: ["Notebook", "Blue", "Quick", "Run"],
+    correct: "Notebook"
+  },
+  {
+    question: "Which of these is a declarative sentence?",
+    options: ["She is a doctor.", "Is she a doctor?", "Be a doctor!", "Wow! A doctor!"],
+    correct: "She is a doctor."
+  },
+  {
+    question: "What is the past participle of 'write'?",
+    options: ["Wrote", "Written", "Writed", "Writing"],
+    correct: "Written"
+  },
+  {
+    question: "Which word is a gerund?",
+    options: ["Running", "Run", "Ran", "Runned"],
+    correct: "Running"
+  },
+  {
+    question: "Choose the correct sentence:",
+    options: [
+      "There is many people.",
+      "There are many people.",
+      "There are much people.",
+      "There is peoples."
+    ],
+    correct: "There are many people."
+  },
+  {
+    question: "What is the full form of 'etc.'?",
+    options: ["Et cetera", "Extra text content", "Et counter", "Every time"],
+    correct: "Et cetera"
+  },
+  {
+    question: "Which one is a contraction?",
+    options: ["Don't", "Going", "Walked", "Kind"],
+    correct: "Don't"
+  },
+  {
+    question: "Which one is a question word?",
+    options: ["Why", "Well", "Warm", "Wind"],
+    correct: "Why"
+  },
+  {
+    question: "What is the plural of 'Mouse'?",
+    options: ["Mouses", "Mices", "Mice", "Mouse"],
+    correct: "Mice"
+  },
+  {
+    question: "Which one is a countable noun?",
+    options: ["Water", "Milk", "Book", "Air"],
+    correct: "Book"
+  },
+  {
+    question: "What is the meaning of 'Antonym'?",
+    options: ["Similar meaning", "Opposite meaning", "Same sound", "Comparison"],
+    correct: "Opposite meaning"
+  }
+];
+
+      
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    function loadQuestion() {
+      const q = questions[currentQuestion];
+      document.getElementById("question").innerText = q.question;
+
+      const optionsBox = document.getElementById("options");
+      optionsBox.innerHTML = "";
+
+      q.options.forEach(option => {
+        const btn = document.createElement("button");
+        btn.innerText = option;
+        btn.onclick = () => checkAnswer(btn, q.correct);
+        optionsBox.appendChild(btn);
+      });
+
+      document.getElementById("nextBtn").disabled = true;
+    }
+
+    function checkAnswer(button, correctAnswer) {
+      const buttons = document.querySelectorAll("#options button");
+      buttons.forEach(btn => btn.disabled = true);
+
+      if (button.innerText === correctAnswer) {
+        button.style.backgroundColor = "green";
+        button.style.color = "white";
+        score++;
+      } else {
+        button.style.backgroundColor = "red";
+        button.style.color = "white";
+        buttons.forEach(btn => {
+          if (btn.innerText === correctAnswer) {
+            btn.style.backgroundColor = "green";
+            btn.style.color = "white";
+          }
+        });
+      }
+
+      document.getElementById("nextBtn").disabled = false;
+    }
+
+    function nextQuestion() {
+      currentQuestion++;
+      if (currentQuestion < questions.length) {
+        loadQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      document.getElementById("quiz-box").style.display = "none";
+      const resultDiv = document.getElementById("result");
+      resultDiv.innerText = `You scored ${score} out of ${questions.length}`;
+      resultDiv.style.display = "block";
+    }
+
+    window.onload = loadQuestion;
+  </script>
+</body>
+</html>

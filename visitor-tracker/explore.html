@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Explore Incredible India</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body, html {
+      height: 100%;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #000;
+    }
+
+    .hero {
+      height: 100vh;
+      width: 100%;
+      background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Taj-Mahal.jpg/1920px-Taj-Mahal.jpg') no-repeat center center / cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      position: relative;
+      text-align: center;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      color: #fff;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: bold;
+      margin-bottom: 20px;
+      animation: fadeInDown 2s ease;
+      color: White;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-50px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    p {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      animation: fadeIn 3s ease;
+    }
+
+    input[type="text"] {
+      padding: 10px 15px;
+      font-size: 1rem;
+      border-radius: 5px;
+      border: none;
+      outline: none;
+      margin-bottom: 15px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 1rem;
+      background-color: orange;
+      border: none;
+      border-radius: 5px;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: darkorange;
+    }
+
+    #greeting {
+      font-size: 1.8rem;
+      margin-top: 20px;
+      animation: fadeInUp 2s ease;
+      display: none;
+      color: yellow;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    #tourism-section {
+      display: none;
+      background-color: #f0f0f0;
+      padding: 30px;
+      text-align: center;
+      color: #333;
+    }
+
+    audio {
+      margin-top: 15px;
+      display: none;
+    }
+
+    @media screen and (max-width: 768px) {
+      h1 { font-size: 2rem; }
+      p  { font-size: 1rem; }
+      input, button { width: 80%; }
+    }
+    /* ✅ State Buttons Section */
+#state-buttons-container {
+  padding: 40px 20px;
+  background-color: #111;
+  text-align: center;
+  color: white;
+}
+
+#states-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.state-button {
+  background-color: #ff9933;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.state-button:hover {
+  background-color: #e67e22;
+}
+
+  </style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="content">
+    <h1>WELCOME TO INCREDIBLE INDIA 🇮🇳</h1>
+    <p>Enter your name to begin your virtual journey</p>
+    <input type="text" placeholder="Enter your name..." id="userName" />
+    <br />
+    <button onclick="startJourney()">Start</button>
+
+    <div id="greeting"></div>
+    <audio id="songPlayer" controls></audio>
+  </div>
+</section>
+
+<section id="tourism-section">
+  <h2>🎯 Top Indian Tourist Places</h2>
+  <p>🇮🇳 Taj Mahal | 🇮🇳 Jaipur | 🇮🇳 Kerala Backwaters | 🇮🇳 Goa Beaches | 🇮🇳 Kashmir | 🇮🇳 Sikkim</p>
+</section>
+<section id="state-buttons-container">
+  <h2>📍 Explore States of India</h2>
+ <div id="states-grid"></div>
+</section>
+
+
+<script>
+ const songMap = {
+  A: "https://files.catbox.moe/o9b10q.mp3", // ✅ A से शुरू होने पर ये गाना बजेगा
+  B: "https://files.catbox.moe/qsk3zt.mp3", //  ✅ B से शुरू होने पर ये गाना बजेगा
+  C: "https://files.catbox.moe/psj0mb.mp3", // ✅ C से शुरू होने पर ये गाना बजेगा
+  D: "https://files.catbox.moe/spk4kv.mp3", // ✅ D से शुरू होने पर ये गाना बजेगा
+  E: "https://files.catbox.moe/rpez6c.mp3", // ✅ E से शुरू होने पर ये गाना बजेगा
+  F: "https://files.catbox.moe/zggsq5.mp3", // ✅ F से शुरू होने पर ये गाना बजेगा
+  G: "https://files.catbox.moe/yyjtdv.mp3", // ✅ G से शुरू होने पर ये गाना बजेगा
+  H: "https://files.catbox.moe/vhs9j1.mp3", // ✅ H से शुरू होने पर ये गाना बजेगा
+  I: "https://files.catbox.moe/gaonr1.mp3", // ✅ I से शुरू होने पर ये गाना बजेगा
+  J: "https://files.catbox.moe/i5gtgu.mp3", // ✅ J से शुरू होने पर ये गाना बजेगा
+  K: "https://files.catbox.moe/f0pzyz.mp3", // ✅ K से शुरू होने पर ये गाना बजेगा
+  L: "https://files.catbox.moe/fojiz4.mp3", // ✅ L से शुरू होने पर ये गाना बजेगा
+  M: "https://files.catbox.moe/9usg82.mp3", // ✅ M से शुरू होने पर ये गाना बजेगा
+  N: "https://files.catbox.moe/eceqau.mp3", // ✅ N से शुरू होने पर ये गाना बजेगा
+  O: "https://files.catbox.moe/hy3dij.mp3", // ✅ O से शुरू होने पर ये गाना बजेगा
+  P: "https://files.catbox.moe/wllwe1.mp3", // ✅ P से शुरू होने पर ये गाना बजेगा
+  Q: "https://files.catbox.moe/fdlycx.mp3", // ✅ Q से शुरू होने पर ये गाना बजेगा
+  R: "https://files.catbox.moe/2myrqx.mp3", // ✅ R से शुरू होने पर ये गाना बजेगा
+  S: "https://files.catbox.moe/4yvvtb.mp3", // ✅ S से शुरू होने पर ये गाना बजेग
+  T: "https://files.catbox.moe/ixp35b.mp3", // ✅ T से शुरू होने पर ये गाना बजेगा
+  U: "https://files.catbox.moe/30f3rd.mp3", // ✅ U से शुरू होने पर ये गाना बजेगा
+  V: "https://files.catbox.moe/i22s19.mp3", // ✅ V से शुरू होने पर ये गाना बजेगा
+  W: "https://files.catbox.moe/9nq8tv.mp3", // ✅ W से शुरू होने पर ये गाना बजेगा
+  X: "https://files.catbox.moe/4lnec8.mp3", // ✅ X से शुरू होने पर ये गाना बजेगा
+  Y: "https://files.catbox.moe/f6jkdq.mp3", // ✅ Y से शुरू होने पर ये गाना बजेगा
+  Z: "https://files.catbox.moe/f4dabe.mp3", // ✅ Z से शुरू होने पर ये गाना बजेगा
+
+
+  default: "https://example.com/songs/default.mp3"
+};
+ // ✅ Auto-generate 29 state buttons
+const states = [
+  "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh",
+  "Goa", "Gujarat", "Haryana", "Himachal Pradesh", "Jharkhand",
+  "Karnataka", "Kerala", "Madhya Pradesh", "Maharashtra", "Manipur",
+  "Meghalaya", "Mizoram", "Nagaland", "Odisha", "Punjab",
+  "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura",
+  "Uttar Pradesh", "Uttarakhand", "West Bengal", "Delhi"
+];
+
+const statesGrid = document.getElementById("states-grid");
+
+states.forEach(state => {
+  const btn = document.createElement("button");
+  btn.className = "state-button";
+  btn.textContent = state;
+  btn.setAttribute("data-state", state);  // ✅ Add this line
+  btn.addEventListener("click", () => {
+    localStorage.setItem('selectedState', state);  // ✅ Save selection
+    window.location.href = 'stations.html';        // ✅ Navigate
+  });
+  statesGrid.appendChild(btn);
+});
+
+
+
+  function startJourney() {
+    const name = document.getElementById("userName").value.trim();
+    const greeting = document.getElementById("greeting");
+    const tourismSection = document.getElementById("tourism-section");
+    const songPlayer = document.getElementById("songPlayer");
+
+    if (name) {
+      // Animated greeting
+      greeting.textContent = `स्वागत है, ${name} जी! 🇮🇳`;
+      greeting.style.display = "block";
+
+      // Song logic
+      const firstChar = name[0].toUpperCase();
+      const songUrl = songMap[firstChar] || songMap.default;
+      songPlayer.src = songUrl;
+      songPlayer.style.display = "block";
+      songPlayer.play();
+
+      // Show tourism section
+      setTimeout(() => {
+        tourismSection.style.display = "block";
+        window.scrollTo({ top: tourismSection.offsetTop, behavior: "smooth" });
+      }, 2000);
+    } else {
+      alert("कृपया अपना नाम दर्ज करें।");
+    }
+  }
+</script>
+ <script>
+  document.querySelectorAll('.state-button').forEach(button => {
+    button.addEventListener('click', () => {
+      const selectedState = button.getAttribute('data-state');
+      localStorage.setItem('selectedState', selectedState);
+      window.location.href = 'stations.html';
+    });
+  });
+</script>
+
+</body>
+</html>

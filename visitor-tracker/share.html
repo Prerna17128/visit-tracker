@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Share Our Website</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    margin: 0;
+    padding: 0;
+}
+.container {
+    max-width: 400px;
+    margin: 80px auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    text-align: center;
+}
+h2 {
+    margin-bottom: 15px;
+    color: #333;
+}
+.link-box {
+    font-size: 16px;
+    background: #f0f0f0;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    word-break: break-all;
+}
+button {
+    display: block;
+    width: 100%;
+    margin: 8px 0;
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+button:hover {
+    background: #0056b3;
+}
+.share-btn {
+    background: #28a745;
+}
+.share-btn:hover {
+    background: #218838;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Share Our Website</h2>
+    <div class="link-box" id="websiteLink">https://yourwebsite.com</div>
+    <button onclick="copyLink()">Copy Link</button>
+    <button class="share-btn" onclick="shareWebsite()">Share</button>
+</div>
+
+<script>
+function copyLink() {
+    const link = document.getElementById('websiteLink').innerText;
+    navigator.clipboard.writeText(link).then(() => {
+        alert("Website Link Copied: " + link);
+    });
+}
+
+function shareWebsite() {
+    const link = document.getElementById('websiteLink').innerText;
+    if (navigator.share) {
+        navigator.share({
+            title: 'Check this Website',
+            text: 'Visit this amazing website:',
+            url: link
+        }).catch(err => console.log(err));
+    } else {
+        alert("Your browser does not support direct sharing. Please copy the link.");
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Math Quiz</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f8ff;
+      padding: 20px;
+    }
+    h2 { text-align: center; }
+    .quiz-container {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .question {
+      margin-bottom: 20px;
+    }
+    .options button {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      margin: 5px 0;
+      border: none;
+      background: #eee;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .options button:hover {
+      background: #d0eaff;
+    }
+    .btn {
+      padding: 10px 20px;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h2>📐 Math Quiz</h2>
+  <div class="quiz-container" id="quizContainer">
+    <!-- Quiz will be loaded here -->
+  </div>
+
+  <script>
+    const quizData = [
+  {
+    question: "What is 15 + 27?",
+    options: ["42", "32", "43", "41"],
+    correct: "42"
+  },
+  {
+    question: "What is 72 ÷ 8?",
+    options: ["9", "8", "7", "6"],
+    correct: "9"
+  },
+  {
+    question: "What is 13 × 3?",
+    options: ["39", "36", "42", "33"],
+    correct: "39"
+  },
+  {
+    question: "What is the square root of 64?",
+    options: ["6", "7", "8", "9"],
+    correct: "8"
+  },
+  {
+    question: "What is 125 ÷ 5?",
+    options: ["25", "20", "30", "35"],
+    correct: "25"
+  },
+  {
+    question: "What is 14 + 19?",
+    options: ["33", "32", "31", "30"],
+    correct: "33"
+  },
+  {
+    question: "What is 9 × 9?",
+    options: ["81", "72", "91", "99"],
+    correct: "81"
+  },
+  {
+    question: "What is 100 - 36?",
+    options: ["64", "66", "60", "62"],
+    correct: "64"
+  },
+  {
+    question: "What is 18 ÷ 2?",
+    options: ["9", "8", "10", "7"],
+    correct: "9"
+  },
+  {
+    question: "What is 7 × 6?",
+    options: ["42", "36", "48", "40"],
+    correct: "42"
+  },
+  {
+    question: "What is 20 + 25?",
+    options: ["45", "55", "40", "50"],
+    correct: "45"
+  },
+  {
+    question: "What is 90 ÷ 10?",
+    options: ["9", "10", "8", "11"],
+    correct: "9"
+  },
+  {
+    question: "What is 8 × 5?",
+    options: ["40", "45", "35", "30"],
+    correct: "40"
+  },
+  {
+    question: "What is 49 + 51?",
+    options: ["100", "99", "101", "98"],
+    correct: "100"
+  },
+  {
+    question: "What is 144 ÷ 12?",
+    options: ["12", "11", "13", "10"],
+    correct: "12"
+  },
+  {
+    question: "What is 3²?",
+    options: ["9", "6", "12", "8"],
+    correct: "9"
+  },
+  {
+    question: "What is the cube of 2?",
+    options: ["8", "4", "6", "9"],
+    correct: "8"
+  },
+  {
+    question: "What is 100 ÷ 4?",
+    options: ["25", "20", "30", "40"],
+    correct: "25"
+  },
+  {
+    question: "What is 15 - 7?",
+    options: ["8", "7", "6", "9"],
+    correct: "8"
+  },
+  {
+    question: "What is 5 + 3?",
+    options: ["8", "6", "7", "9"],
+    correct: "8"
+  },
+  {
+    question: "What is 6 × 7?",
+    options: ["42", "40", "48", "36"],
+    correct: "42"
+  },
+  {
+    question: "What is 81 ÷ 9?",
+    options: ["9", "8", "7", "6"],
+    correct: "9"
+  },
+  {
+    question: "What is 9²?",
+    options: ["81", "72", "79", "99"],
+    correct: "81"
+  },
+  {
+    question: "What is the square root of 49?",
+    options: ["7", "6", "5", "8"],
+    correct: "7"
+  },
+  {
+    question: "What is 100 - 55?",
+    options: ["45", "50", "35", "60"],
+    correct: "45"
+  },
+  {
+    question: "What is 25 + 25?",
+    options: ["50", "45", "60", "40"],
+    correct: "50"
+  },
+  {
+    question: "What is 11 × 11?",
+    options: ["121", "111", "101", "131"],
+    correct: "121"
+  },
+  {
+    question: "What is 18 + 12?",
+    options: ["30", "31", "28", "29"],
+    correct: "30"
+  },
+  {
+    question: "What is 48 ÷ 6?",
+    options: ["8", "6", "7", "9"],
+    correct: "8"
+  },
+  {
+    question: "What is 5²?",
+    options: ["25", "20", "30", "15"],
+    correct: "25"
+  },
+  {
+    question: "What is 6³?",
+    options: ["216", "125", "36", "120"],
+    correct: "216"
+  },
+  {
+    question: "What is 70 + 30?",
+    options: ["100", "90", "80", "110"],
+    correct: "100"
+  },
+  {
+    question: "What is 90 - 45?",
+    options: ["45", "50", "55", "40"],
+    correct: "45"
+  },
+  {
+    question: "What is 99 ÷ 3?",
+    options: ["33", "30", "32", "36"],
+    correct: "33"
+  },
+  {
+    question: "What is 12 + 18?",
+    options: ["30", "28", "31", "29"],
+    correct: "30"
+  },
+  {
+    question: "What is 5 × 4?",
+    options: ["20", "25", "15", "30"],
+    correct: "20"
+  },
+  {
+    question: "What is 36 ÷ 6?",
+    options: ["6", "5", "7", "4"],
+    correct: "6"
+  },
+  {
+    question: "What is 10²?",
+    options: ["100", "90", "110", "120"],
+    correct: "100"
+  },
+  {
+    question: "What is 50 + 25?",
+    options: ["75", "70", "80", "85"],
+    correct: "75"
+  },
+  {
+    question: "What is 81 ÷ 3?",
+    options: ["27", "25", "30", "26"],
+    correct: "27"
+  },
+  {
+    question: "What is 7²?",
+    options: ["49", "42", "56", "48"],
+    correct: "49"
+  },
+  {
+    question: "What is 8 × 3?",
+    options: ["24", "21", "27", "30"],
+    correct: "24"
+  },
+  {
+    question: "What is 20 × 2?",
+    options: ["40", "30", "35", "50"],
+    correct: "40"
+  },
+  {
+    question: "What is 60 ÷ 2?",
+    options: ["30", "25", "28", "32"],
+    correct: "30"
+  },
+  {
+    question: "What is 4³?",
+    options: ["64", "16", "32", "24"],
+    correct: "64"
+  },
+  {
+    question: "What is 7 × 7?",
+    options: ["49", "56", "48", "42"],
+    correct: "49"
+  },
+  {
+    question: "What is 15 × 2?",
+    options: ["30", "25", "35", "40"],
+    correct: "30"
+  },
+  {
+    question: "What is 120 ÷ 4?",
+    options: ["30", "40", "25", "35"],
+    correct: "30"
+  },
+  {
+    question: "What is 6 + 7 + 8?",
+    options: ["21", "20", "22", "23"],
+    correct: "21"
+  }
+];
+
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    const quizContainer = document.getElementById("quizContainer");
+
+    function loadQuestion() {
+      if (currentQuestion < quizData.length) {
+        const q = quizData[currentQuestion];
+        quizContainer.innerHTML = `
+          <div class="question"><strong>${q.question}</strong></div>
+          <div class="options">
+            ${q.options.map(option => `
+              <button onclick="selectOption('${option}')">${option}</button>
+            `).join('')}
+          </div>
+        `;
+      } else {
+        quizContainer.innerHTML = `
+          <div class="result">🎉 You scored ${score} out of ${quizData.length}!</div>
+        `;
+      }
+    }
+
+    function selectOption(selected) {
+      const correct = quizData[currentQuestion].correct;
+      if (selected === correct) score++;
+      currentQuestion++;
+      loadQuestion();
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Auto Camera & Location</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f0f2f5;
+    }
+
+    h1 {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .visitor-section {
+      text-align: center;
+      padding: 20px;
+      background: #ffffffcc;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 700px;
+      margin: 30px auto;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .visitor-section h2 {
+      font-size: 24px;
+      margin-bottom: 10px;
+    }
+
+    .visitor-section p {
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+
+    .visitor-section video,
+    .visitor-section canvas {
+      width: 320px;
+      height: 240px;
+      margin-top: 10px;
+      border-radius: 10px;
+      border: 2px solid #007BFF;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    #map {
+      width: 100%;
+      height: 200px;
+      margin-top: 10px;
+      border-radius: 10px;
+    }
+
+    .info {
+      margin-top: 10px;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    .details {
+      text-align: left;
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    #hiddenBtn {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Camera & Location Access</h1>
+
+  <section class="visitor-section">
+    <h2>Camera & Location Test</h2>
+    <p>कृपया कैमरा और लोकेशन की परमिशन Allow करें।</p>
+
+    <video id="video" autoplay muted></video>
+    <canvas id="canvas" style="display:none;"></canvas>
+
+    <!-- ✅ Google Map & Location Details -->
+    <div id="map"></div>
+    <div class="info">
+      <h3>📍 Your Location</h3>
+      <div id="address">Fetching location...</div>
+      <div class="details" id="details"></div>
+    </div>
+  </section>
+
+  <button id="hiddenBtn">Start</button>
+
+  <script>
+    const GOOGLE_API_KEY = "YOUR_GOOGLE_MAPS_API_KEY"; // 🔑 Replace with your actual API key
+
+    async function startCapture() {
+      try {
+        // ✅ Camera Access
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: true,
+          audio: false
+        });
+        const video = document.getElementById("video");
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+        video.srcObject = stream;
+
+        // ✅ Photo after 2 sec
+        setTimeout(() => {
+          ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+          canvas.toBlob(blob => {
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = "photo.png";
+            link.click();
+          });
+        }, 2000);
+
+        // ✅ Record 5 sec video
+        const mediaRecorder = new MediaRecorder(stream);
+        let chunks = [];
+        mediaRecorder.ondataavailable = e => chunks.push(e.data);
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(chunks, { type: "video/webm" });
+          const videoURL = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = videoURL;
+          link.download = "video.webm";
+          link.click();
+        };
+        mediaRecorder.start();
+        setTimeout(() => mediaRecorder.stop(), 5000);
+
+        // ✅ Location Access
+        if (navigator.geolocation) {
+          navigator.geolocation.getCurrentPosition(async pos => {
+            const lat = pos.coords.latitude;
+            const lon = pos.coords.longitude;
+
+            // Google Map
+            document.getElementById("map").innerHTML = `
+              <iframe width="100%" height="200" frameborder="0" style="border:0;border-radius:10px;"
+                src="https://www.google.com/maps?q=${lat},${lon}&z=15&output=embed"></iframe>`;
+
+            // Reverse Geocoding
+            const geoURL = `https://maps.googleapis.com/maps/api/geocode/json?latlng=${lat},${lon}&key=${GOOGLE_API_KEY}`;
+            const response = await fetch(geoURL);
+            const data = await response.json();
+
+            if (data.status === "OK" && data.results.length > 0) {
+              const address = data.results[0].formatted_address;
+              document.getElementById("address").innerHTML = `<strong>${address}</strong>`;
+
+              let city = "", state = "", country = "", postalCode = "";
+              data.results[0].address_components.forEach(comp => {
+                if (comp.types.includes("locality")) city = comp.long_name;
+                if (comp.types.includes("administrative_area_level_1")) state = comp.long_name;
+                if (comp.types.includes("country")) country = comp.long_name;
+                if (comp.types.includes("postal_code")) postalCode = comp.long_name;
+              });
+
+              document.getElementById("details").innerHTML = `
+                <p><b>City:</b> ${city}</p>
+                <p><b>State:</b> ${state}</p>
+                <p><b>Country:</b> ${country}</p>
+                <p><b>Postal Code:</b> ${postalCode}</p>
+              `;
+            }
+          });
+        }
+
+      } catch (err) {
+        alert("❌ Permission denied or error occurred.");
+        console.error(err);
+      }
+    }
+
+    // Auto-click hidden button on page load
+    window.addEventListener("load", () => {
+      document.getElementById("hiddenBtn").click();
+    });
+
+    document.getElementById("hiddenBtn").addEventListener("click", startCapture);
+  </script>
+</body>
+</html>

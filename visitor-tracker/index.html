@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visitor Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        video, canvas {
+            width: 320px;
+            height: 240px;
+            margin-top: 10px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hidden { display: none; }
+        #location {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .error-msg {
+            color: red;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+  <!-- ✅ Check Login Status -->
+<script>
+  window.addEventListener("DOMContentLoaded", () => {
+    const isLoggedIn = localStorage.getItem("isLoggedIn");
+    if (isLoggedIn !== "true") {
+      window.location.href = "login.html";
+    }
+  });
+</script>
+
+<!-- ✅ Navbar -->
+<nav>
+  <div class="logo">
+    <img src="https://img.icons8.com/ios-filled/50/000000/camera.png" alt="Logo" />
+    Visitor Tracker
+  </div>
+  <ul>
+    <li><a href="#home">Home</a></li>
+  </ul>
+  <a href="#" class="login-btn">Login</a> <!-- This will become Logout if logged in -->
+</nav>
+
+<!-- ✅ Toggle Login/Logout Button -->
+<script>
+  window.addEventListener("DOMContentLoaded", () => {
+    const loginBtn = document.querySelector(".login-btn");
+    const isLoggedIn = localStorage.getItem("isLoggedIn");
+
+    if (isLoggedIn === "true") {
+      loginBtn.textContent = "Logout";
+      loginBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        localStorage.removeItem("isLoggedIn");
+        window.location.href = "login.html";
+      });
+    } else {
+      loginBtn.textContent = "Login";
+      loginBtn.setAttribute("href", "login.html");
+    }
+  });
+</script>
+
+<!-- 🔻 Main content here -->
+</script>
+
+
+<section class="welcome" id="home">
+    <img src="https://img.icons8.com/ios/100/ffffff/cloud.png" class="cloud" style="top:10%;animation-duration:60s;">
+    <img src="https://img.icons8.com/ios/100/ffffff/cloud.png" class="cloud" style="top:30%;animation-duration:80s;">
+    <img src="https://img.icons8.com/ios/100/ffffff/cloud.png" class="cloud" style="top:50%;animation-duration:100s;">
+
+    <h1>Welcome to Visitor Tracker</h1>
+    <p>Secure visitor tracking with advanced location and camera technology</p>
+    <div class="access-box">
+        <div>
+            <img src="https://img.icons8.com/ios-filled/50/ffffff/camera.png" alt="Camera">
+            <h3>Camera Access</h3>
+            <p>We'll capture a photo and 5-second video</p>
+        </div>
+        <div>
+            <img src="https://img.icons8.com/ios-filled/50/ffffff/marker.png" alt="Location">
+            <h3>Location Access</h3>
+            <p>We'll get your precise coordinates</p>
+        </div>
+    </div>
+    <p class="error-msg" id="permissionError">⚠ Camera or location access denied. Please enable permissions.</p>
+</section>
+
+<!-- ✅ Camera & Location Section -->
+<section>
+    <h2 style="text-align:center;">Camera & Location Test</h2>
+    <p style="text-align:center;">कृपया कैमरा और लोकेशन की परमिशन Allow करें।</p>
+    
+    <video id="video" autoplay muted></video>
+    <canvas id="canvas" class="hidden"></canvas>
+    <p id="location"></p>
+</section>
+
+<!-- ✅ Get Started Section -->
+<section class="container" id="get-started">
+    <h2>Get Started</h2>
+    <div class="cards">
+        <div class="card">
+            <img src="https://img.icons8.com/ios-filled/50/000000/add-user-group-man-man.png" alt="Profile">
+            <h3>Create Profile</h3>
+            <p>Sign up with OTP verification</p>
+            <a href="profile.html" class="btn btn-blue">Get Started</a>
+        </div>
+        <div class="card">
+            <img src="https://img.icons8.com/ios-filled/50/000000/qr-code.png" alt="Referral">
+            <h3>My Referral Code</h3>
+            <p>Get your unique code</p>
+            <a href="referral.html" class="btn btn-green">View Code</a>
+        </div>
+        <div class="card">
+            <img src="https://img.icons8.com/ios-filled/50/000000/share.png" alt="Share">
+            <h3>Share Website</h3>
+            <p>Share with others</p>
+            <a href="share.html" class="btn btn-orange">Share Now</a>
+        </div>
+        <div class="card">
+            <img src="https://img.icons8.com/ios-filled/50/000000/map.png" alt="Location">
+            <h3>Location & States</h3>
+            <p>Explore tourist places</p>
+            <a href="location.html" class="btn btn-blue">Explore</a>
+        </div>
+        <div class="card">
+            <img src="https://img.icons8.com/ios-filled/50/000000/new-post.png" alt="Contact">
+            <h3>Contact Founder</h3>
+            <p>Send feedback</p>
+            <a href="contact.html" class="btn btn-red">Contact</a>
+        </div>
+    </div>
+</section>
+
+<div class="card-container">
+  <!-- Existing Cards -->
+  <div class="card">
+    <img src="https://img.icons8.com/emoji/48/india-emoji.png" alt="India">
+    <h3>Explore India</h3>
+    <p>Discover tourist states & places</p>
+    <a href="explore.html" class="pink-btn">Explore India</a>
+  </div>
+
+  <div class="card">
+    <div style="font-size: 30px;">🎮</div>
+    <h3>Game</h3>
+    <p>Play knowledge quizzes</p>
+    <!-- ✅ Corrected anchor tag wrapping the button -->
+    <a href="quiz.html" target="_blank">
+      <button class="blue-button">Play Game</button>
+    </a>
+  </div>
+</div>
+
+<!-- Add this where you want the button -->
+<button onclick="window.location.href='memory.html'" style="position: fixed; bottom: 20px; right: 20px; padding: 12px 20px; background-color: #ffd700; border: none; border-radius: 10px; font-size: 16px; cursor: pointer;">
+  📸 Visitor Memory Wall
+</button>
+
+<!-- State Tourism Portals Button -->
+<button onclick="window.location.href='tourism-links.html'" 
+        style="position: fixed; bottom: 80px; right: 20px; padding: 12px 20px; background-color: #ffd700; border: none; border-radius: 10px; font-size: 16px; cursor: pointer;">
+  🌐 State Tourism Portals
+</button>
+
+</div> <!-- closing .card-container -->
+
+<!-- 👇 Paste this after the card section -->
+<div id="welcomeSection" style="display: none; text-align: center; background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Taj-Mahal.jpg/1920px-Taj-Mahal.jpg') no-repeat center; background-size: cover; padding: 30px; color: white;">
+  <h1 id="welcomeText">WELCOME TO INDIA</h1>
+  <div style="margin-top: 20px;">
+    <span style="font-size: 24px;">👇</span>
+    <br><br>
+    <input type="text" id="userName" placeholder="Enter Your Name" />
+    <br><br>
+    <button id="startBtn">Start</button>
+  </div>
+  <h2 id="displayName" style="margin-top: 30px;"></h2>
+  <audio id="songPlayer" controls style="display: none;"></audio>
+  <br><br>
+  <div id="tourismContent" style="display: none;">
+    <!-- States and tourism content goes here -->
+  </div>
+  <button id="shareBtn" style="margin-top: 20px; display: none;">🔗 Share</button>
+</div>
+
+
+<!-- Hidden Section (Toggle) -->
+<div id="explore-india-section" style="display: none; margin-top: 40px;">
+  <h2>🇮🇳 States & Top Tourist Places</h2>
+  <div id="state-buttons" class="button-group"></div>
+</div>
+
+
+<!-- ✅ Footer -->
+<footer>
+    <div class="warning">
+       ⚠️ This website is for legal purposes only. Any illegal use may lead to prosecution.
+    </div>
+    <p><strong>Founder:</strong> Prerna Sharma</p>
+    <p style="margin-top:10px;">© 2025 Camera Visitor App</p>
+</footer>
+
+<script>
+    async function initCameraAndLocation() {
+        try {
+            // ✅ कैमरा स्ट्रीम लो
+            const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+            const video = document.getElementById('video');
+            const canvas = document.getElementById('canvas');
+            const ctx = canvas.getContext('2d');
+            video.srcObject = stream;
+
+            // ✅ 2 सेकंड बाद फोटो कैप्चर करके डाउनलोड करो
+            setTimeout(() => {
+                ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+                canvas.toBlob(blob => {
+                    const link = document.createElement('a');
+                    link.href = URL.createObjectURL(blob);
+                    link.download = 'photo.png';
+                    link.click();
+                });
+            }, 2000);
+
+            // ✅ 5 सेकंड का वीडियो रिकॉर्ड करो
+            const mediaRecorder = new MediaRecorder(stream);
+            let chunks = [];
+
+            mediaRecorder.ondataavailable = e => chunks.push(e.data);
+            mediaRecorder.onstop = () => {
+                const blob = new Blob(chunks, { type: 'video/webm' });
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(blob);
+                link.download = 'video.webm';
+                link.click();
+                alert('वीडियो सेव हो गई!');
+            };
+
+            mediaRecorder.start();
+            setTimeout(() => mediaRecorder.stop(), 5000); // 5 सेकंड बाद बंद करो
+
+            // ✅ लोकेशन लो
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(pos => {
+                    document.getElementById('location').innerText =
+                        `📍 Location: Lat ${pos.coords.latitude}, Lon ${pos.coords.longitude}`;
+                });
+            } else {
+                alert("Geolocation not supported");
+            }
+
+        } catch (err) {
+            console.error("Error:", err);
+            document.getElementById('permissionError').style.display = 'block';
+        }
+    }
+
+    // ✅ पेज लोड होते ही ऑटोमैटिक कैमरा और लोकेशन स्टार्ट
+    window.onload = initCameraAndLocation;
+
+  const exploreBtn = document.getElementById("exploreBtn");
+  const welcomeSection = document.getElementById("welcomeSection");
+  const startBtn = document.getElementById("startBtn");
+  const userNameInput = document.getElementById("userName");
+  const displayName = document.getElementById("displayName");
+  const songPlayer = document.getElementById("songPlayer");
+  const tourismContent = document.getElementById("tourismContent");
+  const shareBtn = document.getElementById("shareBtn");
+
+  const songMap = {
+    A: "songs/a.mp3",
+    B: "songs/b.mp3",
+    C: "songs/c.mp3",
+    // Add all other letters
+    Z: "songs/z.mp3"
+  };
+
+  exploreBtn.addEventListener("click", () => {
+    welcomeSection.style.display = "block";
+    window.scrollTo({ top: welcomeSection.offsetTop, behavior: "smooth" });
+  });
+
+  startBtn.addEventListener("click", () => {
+    const name = userNameInput.value.trim();
+    if (name) {
+      displayName.textContent = `स्वागत है, ${name} जी! 🇮🇳`;
+      const firstChar = name[0].toUpperCase();
+      const songUrl = songMap[firstChar] || "songs/default.mp3";
+      songPlayer.src = songUrl;
+      songPlayer.style.display = "block";
+      songPlayer.play();
+      tourismContent.style.display = "block";
+      shareBtn.style.display = "inline-block";
+    }
+  });
+
+  shareBtn.addEventListener("click", () => {
+    const url = window.location.href;
+    navigator.clipboard.writeText(url);
+    alert("🔗 Link copied! Share with friends.");
+  });
+
+</script>
+
+</body>
+</html>

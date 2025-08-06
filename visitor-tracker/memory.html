@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Visitor Memory Wall</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #fceabb, #f8b500);
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+      color: #333;
+    }
+
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      animation: fadeInDown 1s ease-out;
+    }
+
+    form {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    input[type="text"], input[type="file"], button {
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 16px;
+      border: none;
+      outline: none;
+    }
+
+    input[type="text"], input[type="file"] {
+      background: #fff;
+      border: 2px solid #eee;
+    }
+
+    button {
+      background-color: #ff9800;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #e68900;
+    }
+
+    #memoryWall {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 25px;
+      margin-top: 40px;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 15px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      transform: scale(0.95);
+      transition: transform 0.3s ease;
+      animation: popIn 0.5s ease;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: scale(1.05);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .card p {
+      margin-top: 10px;
+      font-weight: bold;
+      animation: fadeInUp 0.6s ease;
+    }
+
+    .card button {
+      margin-top: 8px;
+      background: crimson;
+      font-size: 14px;
+      padding: 5px 8px;
+    }
+
+    .edit-btn {
+      background: dodgerblue;
+      margin-right: 5px;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0); opacity: 0; }
+      100% { transform: scale(0.95); opacity: 1; }
+    }
+
+    @keyframes fadeInDown {
+      0% { opacity: 0; transform: translateY(-30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .logout {
+      position: fixed;
+      top: 10px;
+      right: 20px;
+      background: #222;
+      color: #fff;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <button class="logout" onclick="logout()">Logout</button>
+  <h1>📸 Visitor Memory Wall</h1>
+
+  <form id="memoryForm">
+    <input type="text" id="visitorName" placeholder="Your Name" required />
+    <input type="file" id="visitorPhoto" accept="image/*" required />
+    <input type="text" id="visitorMessage" placeholder="Message / Location" required />
+    <button type="submit">Add Me!</button>
+  </form>
+
+  <div id="memoryWall"></div>
+
+  <script>
+    const form = document.getElementById('memoryForm');
+    const wall = document.getElementById('memoryWall');
+
+    const currentUser = localStorage.getItem("currentUser");
+    const isLoggedIn = localStorage.getItem("isLoggedIn");
+
+    if (!isLoggedIn || !currentUser) {
+      alert("Please login first!");
+      window.location.href = "login.html";
+    }
+
+    // Form submission
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('visitorName').value;
+      const message = document.getElementById('visitorMessage').value;
+      const file = document.getElementById('visitorPhoto').files[0];
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function (event) {
+          const photo = event.target.result;
+          const memory = {
+            name,
+            message,
+            photo,
+            email: currentUser,
+            timestamp: Date.now()
+          };
+
+          const all = JSON.parse(localStorage.getItem("memories") || "[]");
+          all.push(memory);
+          localStorage.setItem("memories", JSON.stringify(all));
+          form.reset();
+          renderMemories();
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    // Render all memories
+    function renderMemories() {
+      const all = JSON.parse(localStorage.getItem("memories") || "[]");
+      wall.innerHTML = "";
+
+      all.forEach((m, i) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <img src="${m.photo}" alt="${m.name}'s photo" />
+          <p>${m.name}</p>
+          <p>${m.message}</p>
+          ${m.email === currentUser ? `
+            <button class="edit-btn" onclick="editMemory(${i})">Edit</button>
+            <button onclick="deleteMemory(${i})">Delete</button>
+          ` : ""}
+        `;
+        wall.appendChild(card);
+      });
+    }
+
+    function deleteMemory(index) {
+      const all = JSON.parse(localStorage.getItem("memories") || "[]");
+      all.splice(index, 1);
+      localStorage.setItem("memories", JSON.stringify(all));
+      renderMemories();
+    }
+
+    function editMemory(index) {
+      const all = JSON.parse(localStorage.getItem("memories") || "[]");
+      const newMsg = prompt("Update your message:", all[index].message);
+      if (newMsg) {
+        all[index].message = newMsg;
+        localStorage.setItem("memories", JSON.stringify(all));
+        renderMemories();
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem("isLoggedIn");
+      localStorage.removeItem("currentUser");
+      window.location.href = "login.html";
+    }
+
+    renderMemories();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GK Quiz</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .quiz-container {
+      background-color: rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      padding: 40px;
+      max-width: 600px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #fff;
+    }
+
+    #question {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    #options button {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 16px;
+      background-color: #fff;
+      color: #333;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    #options button:hover {
+      background-color: #4caf50;
+      color: white;
+    }
+
+    button:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+
+    #result {
+      font-size: 22px;
+      color: yellow;
+    }
+
+    #nextBtn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #2196f3;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    #nextBtn:hover {
+      background-color: #1976d2;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="quiz-container">
+    <h1>GK Quiz</h1>
+    <div id="quiz-box">
+      <h2 id="question">Loading question...</h2>
+      <div id="options"></div>
+      <button id="nextBtn" onclick="nextQuestion()" disabled>Next</button>
+    </div>
+    <div id="result" style="display: none;"></div>
+  </div>
+
+  <script>
+    const gkQuestions = [
+      {
+        question: "Which is the largest planet in our solar system?",
+        options: ["Earth", "Jupiter", "Mars", "Venus"],
+        correct: "Jupiter"
+      },
+      {
+        question: "Who was the first Prime Minister of India?",
+        options: ["Mahatma Gandhi", "Jawaharlal Nehru", "Sardar Patel", "Rajendra Prasad"],
+        correct: "Jawaharlal Nehru"
+      },
+      {
+        question: "Which is the national animal of India?",
+        options: ["Elephant", "Tiger", "Lion", "Leopard"],
+        correct: "Tiger"
+      },
+      {
+        question: "What is the capital of Australia?",
+        options: ["Sydney", "Canberra", "Melbourne", "Brisbane"],
+        correct: "Canberra"
+      },
+      {
+    question: "1. Who is the first President of India?",
+    options: ["Dr. Rajendra Prasad", "Mahatma Gandhi", "Jawaharlal Nehru", "Subhash Chandra Bose"],
+    correct: "Dr. Rajendra Prasad"
+  },
+  {
+    question: "2. Which planet is known as the Red Planet?",
+    options: ["Earth", "Mars", "Jupiter", "Venus"],
+    correct: "Mars"
+  },
+  {
+    question: "3. What is the national animal of India?",
+    options: ["Elephant", "Lion", "Tiger", "Peacock"],
+    correct: "Tiger"
+  },
+  {
+    question: "4. How many states are there in India?",
+    options: ["28", "29", "30", "27"],
+    correct: "28"
+  },
+  {
+    question: "5. Who wrote the National Anthem of India?",
+    options: ["Rabindranath Tagore", "Bankim Chandra Chatterjee", "Subhash Chandra Bose", "Mahatma Gandhi"],
+    correct: "Rabindranath Tagore"
+  },
+  {
+    question: "6. Which gas is most abundant in the Earth's atmosphere?",
+    options: ["Oxygen", "Carbon Dioxide", "Nitrogen", "Hydrogen"],
+    correct: "Nitrogen"
+  },
+  {
+    question: "7. Who is known as the Missile Man of India?",
+    options: ["Homi Bhabha", "C.V. Raman", "APJ Abdul Kalam", "Vikram Sarabhai"],
+    correct: "APJ Abdul Kalam"
+  },
+  {
+    question: "8. What is the capital of Australia?",
+    options: ["Sydney", "Melbourne", "Canberra", "Perth"],
+    correct: "Canberra"
+  },
+  {
+    question: "9. Which river is the longest in India?",
+    options: ["Yamuna", "Ganga", "Brahmaputra", "Godavari"],
+    correct: "Ganga"
+  },
+  {
+    question: "10. What is the currency of Japan?",
+    options: ["Dollar", "Yen", "Won", "Euro"],
+    correct: "Yen"
+  },
+  {
+    question: "11. Who discovered gravity?",
+    options: ["Albert Einstein", "Isaac Newton", "Galileo", "Nikola Tesla"],
+    correct: "Isaac Newton"
+  },
+  {
+    question: "12. Who was the first man to walk on the moon?",
+    options: ["Buzz Aldrin", "Neil Armstrong", "Yuri Gagarin", "Rakesh Sharma"],
+    correct: "Neil Armstrong"
+  },
+  {
+    question: "13. What is the largest desert in the world?",
+    options: ["Sahara", "Gobi", "Thar", "Kalahari"],
+    correct: "Sahara"
+  },
+  {
+    question: "14. Which Indian state is the largest by area?",
+    options: ["Uttar Pradesh", "Rajasthan", "Maharashtra", "Madhya Pradesh"],
+    correct: "Rajasthan"
+  },
+  {
+    question: "15. Who invented the light bulb?",
+    options: ["Alexander Graham Bell", "Thomas Edison", "Isaac Newton", "James Watt"],
+    correct: "Thomas Edison"
+  },
+  {
+    question: "16. Where is the Taj Mahal located?",
+    options: ["Delhi", "Agra", "Lucknow", "Jaipur"],
+    correct: "Agra"
+  },
+  {
+    question: "17. What is the national bird of India?",
+    options: ["Sparrow", "Crow", "Peacock", "Parrot"],
+    correct: "Peacock"
+  },
+  {
+    question: "18. Which is the smallest continent?",
+    options: ["Asia", "Europe", "Australia", "Antarctica"],
+    correct: "Australia"
+  },
+  {
+    question: "19. In which year did India become independent?",
+    options: ["1947", "1950", "1930", "1942"],
+    correct: "1947"
+  },
+  {
+    question: "20. Who wrote 'Discovery of India'?",
+    options: ["Mahatma Gandhi", "Subhash Chandra Bose", "Jawaharlal Nehru", "Dr. B.R. Ambedkar"],
+    correct: "Jawaharlal Nehru"
+  },
+  {
+    question: "21. What is the boiling point of water?",
+    options: ["90°C", "100°C", "80°C", "120°C"],
+    correct: "100°C"
+  },
+  {
+    question: "22. Who is known as the Father of the Nation?",
+    options: ["Jawaharlal Nehru", "Mahatma Gandhi", "Sardar Patel", "Dr. Ambedkar"],
+    correct: "Mahatma Gandhi"
+  },
+  {
+    question: "23. Which state is known as the 'Land of Five Rivers'?",
+    options: ["Haryana", "Punjab", "Gujarat", "Bihar"],
+    correct: "Punjab"
+  },
+  {
+    question: "24. What is the name of India's space agency?",
+    options: ["NASA", "ISRO", "DRDO", "BHEL"],
+    correct: "ISRO"
+  },
+  {
+    question: "25. Who is the current Prime Minister of India (2025)?",
+    options: ["Rahul Gandhi", "Narendra Modi", "Arvind Kejriwal", "Yogi Adityanath"],
+    correct: "Narendra Modi"
+  },
+  {
+    question: "26. What is the hardest natural substance?",
+    options: ["Iron", "Diamond", "Gold", "Platinum"],
+    correct: "Diamond"
+  },
+  {
+    question: "27. Which is the largest ocean in the world?",
+    options: ["Atlantic", "Arctic", "Indian", "Pacific"],
+    correct: "Pacific"
+  },
+  {
+    question: "28. Which country gifted the Statue of Liberty to the USA?",
+    options: ["Germany", "France", "Italy", "UK"],
+    correct: "France"
+  },
+  {
+    question: "29. What is the name of India’s first satellite?",
+    options: ["Chandrayaan", "Aryabhata", "INSAT", "Rohini"],
+    correct: "Aryabhata"
+  },
+  {
+    question: "30. What is the capital of Maharashtra?",
+    options: ["Nagpur", "Pune", "Mumbai", "Nashik"],
+    correct: "Mumbai"
+  },
+  {
+    question: "31. Who was the first woman Prime Minister of India?",
+    options: ["Sushma Swaraj", "Sonia Gandhi", "Indira Gandhi", "Meira Kumar"],
+    correct: "Indira Gandhi"
+  },
+  {
+    question: "32. Where is the Parliament House of India located?",
+    options: ["Mumbai", "Delhi", "Kolkata", "Chennai"],
+    correct: "Delhi"
+  },
+  {
+    question: "33. What is the study of Earth called?",
+    options: ["Geology", "Biology", "Zoology", "Physics"],
+    correct: "Geology"
+  },
+  {
+    question: "34. Who is the author of ‘Wings of Fire’?",
+    options: ["Ratan Tata", "Kalam & Arun Tiwari", "Vikram Sarabhai", "C.V. Raman"],
+    correct: "Kalam & Arun Tiwari"
+  },
+  {
+    question: "35. What is the smallest prime number?",
+    options: ["0", "1", "2", "3"],
+    correct: "2"
+  },
+  {
+    question: "36. Which city is known as the Pink City?",
+    options: ["Udaipur", "Jodhpur", "Jaipur", "Bikaner"],
+    correct: "Jaipur"
+  },
+  {
+    question: "37. What is the national sport of India?",
+    options: ["Cricket", "Hockey", "Football", "Kabaddi"],
+    correct: "Hockey"
+  },
+  {
+    question: "38. Which Mughal emperor built the Red Fort?",
+    options: ["Akbar", "Jahangir", "Babur", "Shah Jahan"],
+    correct: "Shah Jahan"
+  },
+  {
+    question: "39. Which vitamin is obtained from sunlight?",
+    options: ["Vitamin A", "Vitamin B", "Vitamin D", "Vitamin C"],
+    correct: "Vitamin D"
+  },
+  {
+    question: "40. Which festival is known as the festival of lights?",
+    options: ["Holi", "Eid", "Christmas", "Diwali"],
+    correct: "Diwali"
+  },
+  {
+    question: "41. Which is the longest wall in the world?",
+    options: ["Great Wall of India", "Berlin Wall", "Great Wall of China", "Hadrian's Wall"],
+    correct: "Great Wall of China"
+  },
+  {
+    question: "42. Which blood group is known as universal donor?",
+    options: ["A", "B", "O", "AB"],
+    correct: "O"
+  },
+  {
+    question: "43. Who invented the telephone?",
+    options: ["Alexander Graham Bell", "Edison", "Newton", "Faraday"],
+    correct: "Alexander Graham Bell"
+  },
+  {
+    question: "44. Who was the first Indian woman in space?",
+    options: ["Kalpana Chawla", "Sunita Williams", "Indira Gandhi", "Sarla Thakral"],
+    correct: "Kalpana Chawla"
+  },
+  {
+    question: "45. What is the chemical formula of water?",
+    options: ["H2O", "CO2", "O2", "NaCl"],
+    correct: "H2O"
+  },
+  {
+    question: "46. Which state is known as God's Own Country?",
+    options: ["Goa", "Kerala", "Himachal Pradesh", "Sikkim"],
+    correct: "Kerala"
+  },
+  {
+    question: "47. Who discovered India by sea route?",
+    options: ["Columbus", "Vasco da Gama", "Marco Polo", "Magellan"],
+    correct: "Vasco da Gama"
+  },
+  {
+    question: "48. What is the capital of Canada?",
+    options: ["Toronto", "Ottawa", "Vancouver", "Montreal"],
+    correct: "Ottawa"
+  },
+  {
+    question: "49. What is the main source of energy for Earth?",
+    options: ["Moon", "Coal", "Wind", "Sun"],
+    correct: "Sun"
+  },
+  {
+    question: "50. How many players are there in a cricket team?",
+    options: ["10", "11", "9", "12"],
+    correct: "11"
+  }
+];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    function loadQuestion() {
+      const q = gkQuestions[currentQuestion];
+      document.getElementById("question").textContent = q.question;
+      const optionsDiv = document.getElementById("options");
+      optionsDiv.innerHTML = "";
+      q.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.textContent = opt;
+        btn.onclick = () => checkAnswer(btn, q.correct);
+        optionsDiv.appendChild(btn);
+      });
+      document.getElementById("nextBtn").disabled = true;
+    }
+
+    function checkAnswer(button, correct) {
+      const buttons = document.querySelectorAll("#options button");
+      buttons.forEach(btn => {
+        btn.disabled = true;
+        if (btn.textContent === correct) {
+          btn.style.backgroundColor = "#4caf50";
+          btn.style.color = "#fff";
+        } else {
+          btn.style.backgroundColor = "#f44336";
+          btn.style.color = "#fff";
+        }
+      });
+      if (button.textContent === correct) {
+        score++;
+      }
+      document.getElementById("nextBtn").disabled = false;
+    }
+
+    function nextQuestion() {
+      currentQuestion++;
+      if (currentQuestion < gkQuestions.length) {
+        loadQuestion();
+      } else {
+        document.getElementById("quiz-box").style.display = "none";
+        document.getElementById("result").style.display = "block";
+        document.getElementById("result").textContent = `Quiz Finished! Your Score: ${score} / ${gkQuestions.length}`;
+      }
+    }
+
+    window.onload = loadQuestion;
+  </script>
+</body>
+</html>

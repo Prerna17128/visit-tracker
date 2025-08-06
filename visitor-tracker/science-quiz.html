@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Science Quiz</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .quiz-container {
+      background-color: rgba(255,255,255,0.1);
+      padding: 30px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 600px;
+      text-align: center;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    #question {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+    #options button {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      font-size: 16px;
+      background: white;
+      color: black;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    #options button:hover {
+      background-color: #4caf50;
+      color: white;
+    }
+    #nextBtn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #2196f3;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      display: none;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 22px;
+      color: yellow;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h1>Science Quiz</h1>
+    <div id="question">Loading question...</div>
+    <div id="options"></div>
+    <button id="nextBtn" onclick="nextQuestion()">Next</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const scienceQuestions = [
+      {
+        question: "Which planet is known as the Red Planet?",
+        options: ["Earth", "Mars", "Jupiter", "Saturn"],
+        correct: "Mars"
+      },
+      {
+        question: "What gas do plants absorb from the atmosphere?",
+        options: ["Oxygen", "Nitrogen", "Carbon Dioxide", "Hydrogen"],
+        correct: "Carbon Dioxide"
+      },
+      {
+        question: "What is the boiling point of water?",
+        options: ["100°C", "90°C", "80°C", "70°C"],
+        correct: "100°C"
+      },
+      {
+        question: "Which organ purifies blood in humans?",
+        options: ["Heart", "Lungs", "Kidney", "Liver"],
+        correct: "Kidney"
+      },
+      {
+        question: "Which vitamin is produced in the human body with sunlight?",
+        options: ["Vitamin A", "Vitamin C", "Vitamin D", "Vitamin B12"],
+        correct: "Vitamin D"
+      },
+      {
+        question: "What is the hardest natural substance on Earth?",
+        options: ["Gold", "Iron", "Diamond", "Platinum"],
+        correct: "Diamond"
+      },
+      {
+        question: "Which blood group is known as the universal donor?",
+        options: ["A", "B", "AB", "O negative"],
+        correct: "O negative"
+      },
+      {
+        question: "Which part of the plant conducts photosynthesis?",
+        options: ["Stem", "Leaf", "Root", "Flower"],
+        correct: "Leaf"
+      },
+      {
+        question: "Which is the largest organ in the human body?",
+        options: ["Heart", "Skin", "Liver", "Lungs"],
+        correct: "Skin"
+      },
+      {
+        question: "What is the center of an atom called?",
+        options: ["Electron", "Neutron", "Proton", "Nucleus"],
+        correct: "Nucleus"
+      },
+      {
+        question: "How many bones are in the adult human body?",
+        options: ["206", "208", "210", "205"],
+        correct: "206"
+      },
+      {
+        question: "Which gas is essential for breathing?",
+        options: ["Carbon Dioxide", "Oxygen", "Hydrogen", "Nitrogen"],
+        correct: "Oxygen"
+      },
+      {
+        question: "What part of the cell contains genetic material?",
+        options: ["Cytoplasm", "Membrane", "Nucleus", "Mitochondria"],
+        correct: "Nucleus"
+      },
+      {
+        question: "Which planet is the largest in our solar system?",
+        options: ["Earth", "Saturn", "Neptune", "Jupiter"],
+        correct: "Jupiter"
+      },
+      {
+        question: "What type of energy does a moving object have?",
+        options: ["Heat", "Kinetic", "Potential", "Static"],
+        correct: "Kinetic"
+      },
+      {
+        question: "Which is the only metal that is liquid at room temperature?",
+        options: ["Iron", "Mercury", "Copper", "Zinc"],
+        correct: "Mercury"
+      },
+      {
+        question: "Which part of the brain controls balance?",
+        options: ["Cerebrum", "Medulla", "Cerebellum", "Pons"],
+        correct: "Cerebellum"
+      },
+      {
+        question: "Which gas is released during photosynthesis?",
+        options: ["Oxygen", "Carbon Dioxide", "Nitrogen", "Hydrogen"],
+        correct: "Oxygen"
+      },
+      {
+        question: "What causes tides in the ocean?",
+        options: ["Wind", "Earthquake", "Moon’s gravity", "Rainfall"],
+        correct: "Moon’s gravity"
+      },
+      {
+        question: "Which vitamin helps in clotting of blood?",
+        options: ["Vitamin A", "Vitamin C", "Vitamin D", "Vitamin K"],
+        correct: "Vitamin K"
+      },
+    
+  {
+    question: "What is the chemical symbol for water?",
+    options: ["H2O", "O2", "CO2", "NaCl"],
+    correct: "H2O"
+  },
+  {
+    question: "How many planets are in the Solar System?",
+    options: ["8", "9", "7", "10"],
+    correct: "8"
+  },
+  {
+    question: "What gas do plants absorb from the atmosphere?",
+    options: ["Oxygen", "Nitrogen", "Carbon Dioxide", "Hydrogen"],
+    correct: "Carbon Dioxide"
+  },
+  {
+    question: "What part of the cell contains genetic material?",
+    options: ["Mitochondria", "Ribosome", "Nucleus", "Cytoplasm"],
+    correct: "Nucleus"
+  },
+  {
+    question: "Which organ pumps blood throughout the body?",
+    options: ["Liver", "Brain", "Heart", "Lungs"],
+    correct: "Heart"
+  },
+  {
+    question: "What is the boiling point of water?",
+    options: ["90°C", "50°C", "100°C", "80°C"],
+    correct: "100°C"
+  },
+  {
+    question: "Which gas is essential for human respiration?",
+    options: ["Carbon Dioxide", "Oxygen", "Helium", "Nitrogen"],
+    correct: "Oxygen"
+  },
+  {
+    question: "How many bones are in the adult human body?",
+    options: ["206", "210", "300", "180"],
+    correct: "206"
+  },
+  {
+    question: "Which planet is known as the Red Planet?",
+    options: ["Mars", "Jupiter", "Saturn", "Venus"],
+    correct: "Mars"
+  },
+  {
+    question: "Which part of the plant conducts photosynthesis?",
+    options: ["Roots", "Stem", "Leaves", "Flowers"],
+    correct: "Leaves"
+  },
+  {
+    question: "What is the center of an atom called?",
+    options: ["Electron", "Proton", "Nucleus", "Neutron"],
+    correct: "Nucleus"
+  },
+  {
+    question: "Which vitamin is produced when skin is exposed to sunlight?",
+    options: ["Vitamin A", "Vitamin B", "Vitamin C", "Vitamin D"],
+    correct: "Vitamin D"
+  },
+  {
+    question: "What is the hardest substance in the human body?",
+    options: ["Bone", "Tooth Enamel", "Nails", "Hair"],
+    correct: "Tooth Enamel"
+  },
+  {
+    question: "Which blood cells help to fight infection?",
+    options: ["Red blood cells", "White blood cells", "Platelets", "Plasma"],
+    correct: "White blood cells"
+  },
+  {
+    question: "Which planet has the most moons?",
+    options: ["Earth", "Jupiter", "Saturn", "Mars"],
+    correct: "Saturn"
+  },
+  {
+    question: "Which natural satellite orbits the Earth?",
+    options: ["Mars", "Venus", "The Moon", "Sun"],
+    correct: "The Moon"
+  },
+  {
+    question: "What is the unit of electric current?",
+    options: ["Volt", "Ohm", "Watt", "Ampere"],
+    correct: "Ampere"
+  },
+  {
+    question: "What do bees collect and use to make honey?",
+    options: ["Pollen", "Sap", "Nectar", "Water"],
+    correct: "Nectar"
+  },
+  {
+    question: "What force keeps us on the ground?",
+    options: ["Magnetism", "Gravity", "Friction", "Tension"],
+    correct: "Gravity"
+  },
+  {
+    question: "What organ helps us to breathe?",
+    options: ["Heart", "Lungs", "Kidney", "Liver"],
+    correct: "Lungs"
+  },
+  {
+    question: "Which is the largest planet in our solar system?",
+    options: ["Earth", "Saturn", "Jupiter", "Neptune"],
+    correct: "Jupiter"
+  },
+  {
+    question: "Which metal is liquid at room temperature?",
+    options: ["Iron", "Mercury", "Zinc", "Copper"],
+    correct: "Mercury"
+  },
+  {
+    question: "What is the main gas found in the air we breathe?",
+    options: ["Oxygen", "Nitrogen", "Hydrogen", "Carbon Dioxide"],
+    correct: "Nitrogen"
+  },
+  {
+    question: "What is the primary function of the kidneys?",
+    options: ["Digest food", "Pump blood", "Filter blood", "Produce hormones"],
+    correct: "Filter blood"
+  },
+  {
+    question: "Which part of the body controls everything?",
+    options: ["Heart", "Brain", "Liver", "Spine"],
+    correct: "Brain"
+  },
+  {
+    question: "Which disease is caused by a lack of insulin?",
+    options: ["Cancer", "Tuberculosis", "Diabetes", "Asthma"],
+    correct: "Diabetes"
+  },
+  {
+    question: "Which vitamin helps with vision?",
+    options: ["Vitamin A", "Vitamin B12", "Vitamin D", "Vitamin C"],
+    correct: "Vitamin A"
+  },
+  {
+    question: "What is the chemical symbol for gold?",
+    options: ["G", "Go", "Au", "Ag"],
+    correct: "Au"
+  },
+  {
+    question: "What is the primary source of energy for Earth?",
+    options: ["Moon", "Wind", "Sun", "Volcano"],
+    correct: "Sun"
+  },
+  {
+    question: "Which planet is closest to the sun?",
+    options: ["Mercury", "Venus", "Earth", "Mars"],
+    correct: "Mercury"
+  },
+  {
+    question: "What is the process of water turning to vapor called?",
+    options: ["Condensation", "Evaporation", "Melting", "Freezing"],
+    correct: "Evaporation"
+  },
+  {
+    question: "Which sense organ helps us to see?",
+    options: ["Nose", "Eyes", "Ears", "Skin"],
+    correct: "Eyes"
+  },
+  {
+    question: "What part of the body digests food?",
+    options: ["Heart", "Stomach", "Lungs", "Brain"],
+    correct: "Stomach"
+  },
+  {
+    question: "Which gas is used by divers in oxygen tanks?",
+    options: ["Carbon Dioxide", "Nitrogen", "Helium", "Hydrogen"],
+    correct: "Helium"
+  },
+  {
+    question: "What is the scientific study of plants called?",
+    options: ["Zoology", "Biology", "Botany", "Geology"],
+    correct: "Botany"
+  },
+  {
+    question: "What is the sun mostly made of?",
+    options: ["Iron", "Oxygen", "Helium", "Hydrogen"],
+    correct: "Hydrogen"
+  },
+  {
+    question: "What is the outermost layer of the Earth?",
+    options: ["Mantle", "Core", "Crust", "Surface"],
+    correct: "Crust"
+  },
+  {
+    question: "Which scientist gave us the three laws of motion?",
+    options: ["Einstein", "Newton", "Tesla", "Edison"],
+    correct: "Newton"
+  },
+  {
+    question: "Which blood group is known as the universal donor?",
+    options: ["A", "B", "AB", "O"],
+    correct: "O"
+  },
+  {
+    question: "How many chambers does the human heart have?",
+    options: ["2", "3", "4", "5"],
+    correct: "4"
+  },
+  {
+    question: "What is the name of the process plants use to make food?",
+    options: ["Germination", "Respiration", "Photosynthesis", "Fermentation"],
+    correct: "Photosynthesis"
+  },
+  {
+    question: "Which scientist discovered gravity?",
+    options: ["Albert Einstein", "Isaac Newton", "Marie Curie", "Galileo"],
+    correct: "Isaac Newton"
+  },
+  {
+    question: "What type of energy does a moving object have?",
+    options: ["Kinetic", "Thermal", "Potential", "Nuclear"],
+    correct: "Kinetic"
+  },
+  {
+    question: "Which animal is known as the largest mammal?",
+    options: ["Elephant", "Blue Whale", "Giraffe", "Shark"],
+    correct: "Blue Whale"
+  },
+  {
+    question: "What is the SI unit of force?",
+    options: ["Pascal", "Newton", "Joule", "Watt"],
+    correct: "Newton"
+  },
+  {
+    question: "What is the nearest star to Earth?",
+    options: ["Moon", "Mars", "Sun", "Venus"],
+    correct: "Sun"
+  },
+  {
+    question: "What kind of energy is stored in a stretched rubber band?",
+    options: ["Kinetic", "Potential", "Thermal", "Solar"],
+    correct: "Potential"
+  },
+  {
+    question: "What organ removes waste from the blood?",
+    options: ["Liver", "Kidney", "Heart", "Lungs"],
+    correct: "Kidney"
+  },
+  {
+    question: "Which vitamin helps in clotting of blood?",
+    options: ["Vitamin A", "Vitamin B", "Vitamin C", "Vitamin K"],
+    correct: "Vitamin K"
+  },
+  {
+    question: "Which is the smallest bone in the human body?",
+    options: ["Femur", "Stapes", "Ulna", "Fibula"],
+    correct: "Stapes"
+  },
+  {
+    question: "What is the full form of DNA?",
+    options: ["Deoxyribonucleic Acid", "Digital Nuclear Acid", "Data Nucleic Acid", "None"],
+    correct: "Deoxyribonucleic Acid"
+  }
+];
+
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const nextBtn = document.getElementById("nextBtn");
+    const resultEl = document.getElementById("result");
+
+    function showQuestion() {
+      const q = scienceQuestions[currentQuestion];
+      questionEl.textContent = `Q${currentQuestion + 1}: ${q.question}`;
+      optionsEl.innerHTML = "";
+      q.options.forEach(option => {
+        const btn = document.createElement("button");
+        btn.textContent = option;
+        btn.onclick = () => selectAnswer(option);
+        optionsEl.appendChild(btn);
+      });
+      nextBtn.style.display = "none";
+    }
+
+    function selectAnswer(selected) {
+      const correct = scienceQuestions[currentQuestion].correct;
+      const buttons = optionsEl.querySelectorAll("button");
+      buttons.forEach(btn => {
+        btn.disabled = true;
+        if (btn.textContent === correct) {
+          btn.style.backgroundColor = "green";
+          btn.style.color = "white";
+        }
+        if (btn.textContent === selected && btn.textContent !== correct) {
+          btn.style.backgroundColor = "red";
+          btn.style.color = "white";
+        }
+      });
+      if (selected === correct) score++;
+      nextBtn.style.display = "inline-block";
+    }
+
+    function nextQuestion() {
+      currentQuestion++;
+      if (currentQuestion < scienceQuestions.length) {
+        showQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      questionEl.style.display = "none";
+      optionsEl.style.display = "none";
+      nextBtn.style.display = "none";
+      resultEl.innerHTML = `Quiz Finished! <br> Your Score: ${score} / ${scienceQuestions.length}`;
+    }
+
+    showQuestion();
+  </script>
+</body>
+</html>
